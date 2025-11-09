@@ -8,16 +8,11 @@ const placesSlice = createSlice({
     reducers: {
         onClickVisit: (state,action)=>{
            return state.map(place =>
-    place.id === action.payload ? { ...place, visited: !place.visited } : place
-  );
-        },
-        randomPlace: (state) => {
-          const unvisited = state.filter(p => !p.visited);
-          const random = unvisited[Math.floor(Math.random() * unvisited.length)];
-          return random ? [random] : [];
+            place.id === action.payload ? { ...place, visited: !place.visited } : place
+          );
         },
     }
 })
 
-export const { randomPlace, onClickVisit } = placesSlice.actions;
+export const { onClickVisit } = placesSlice.actions;
 export default placesSlice.reducer;

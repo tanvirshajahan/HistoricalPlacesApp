@@ -6,6 +6,11 @@ export interface Place {
   name: string;
   description: string;
   country: string;
-  image: ImageSourcePropType;
+  image: string | undefined;
   visited: boolean;
 }
+
+export type RootStackParamList = {
+  Home: undefined;
+  DetailsScreen: { place: Place };
+};

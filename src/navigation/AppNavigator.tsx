@@ -1,24 +1,19 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import HomeScreen from '../screens/HomeScreen';
-// import VisitedScreen from '../screens/VisitedScreen';
-// import DetailsScreen from '../screens/DetailsScreen';
-import { navigationRef } from './navigationService';
 import DetailsScreen from '../screens/DetailsScreen';
+import { RootStackParamList } from '../types/place'; // adjust import path
+import { LinkingOptions } from '@react-navigation/native';
 
-const Stack = createNativeStackNavigator();
+const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export default function AppNavigator() {
-  console.log('a')
   return (
-    <NavigationContainer 
->
-      <Stack.Navigator>
-        {/* <Stack.Screen name="Home" component={HomeScreen} /> */}
+    <NavigationContainer>
+      <Stack.Navigator screenOptions={{ headerShown: false}}>
+        <Stack.Screen name="Home" component={HomeScreen} />
         <Stack.Screen name="DetailsScreen" component={DetailsScreen} />
-
-        {/* <Stack.Screen name="Random" component={RandomScreen} /> */}
       </Stack.Navigator>
     </NavigationContainer>
   );
