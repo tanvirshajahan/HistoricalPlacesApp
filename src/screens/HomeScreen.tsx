@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, FlatList, TouchableOpacity, StyleSheet, Image } from 'react-native';
+import { View, Text, FlatList, TouchableOpacity, StyleSheet, Image, Alert } from 'react-native';
 import { useSelector, useDispatch } from 'react-redux';
 import { onClickVisit, randomPlace } from '../redux/placesSlice';
 import { RootState } from '../redux/store';
@@ -17,7 +17,11 @@ export default function HomeScreen() {
   };
   const handleRandom = () => {
     const unvisited = places.filter(p => !p.visited);
-    if (unvisited.length === 0) return; // nothing to show
+    if (unvisited.length === 0) {
+      Alert.alert("You have Visited Every Place."); 
+      return 
+    }
+     
     const randomIndex = Math.floor(Math.random() * unvisited.length);
     const randomPlace = unvisited[randomIndex];
 
